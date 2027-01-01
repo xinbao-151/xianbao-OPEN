@@ -1,0 +1,529 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多功能集成器 · 软件架构说明书</title>
+<style>
+:root{
+  --bg:#0b1220; --panel:#101c31; --panel2:#0d1728; --line:#1f3350; --line2:#2a4567;
+  --text:#e8f0fc; --muted:#93a7c4; --accent:#38bdf8; --accent2:#818cf8;
+  --ok:#34d399; --warn:#fbbf24; --rose:#fb7185; --code:#7dd3fc;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{
+  margin:0;color:var(--text);line-height:1.7;
+  font-family:"Microsoft YaHei UI","Microsoft YaHei","Segoe UI",system-ui,-apple-system,"PingFang SC",sans-serif;
+  background:
+    radial-gradient(1100px 560px at 88% -12%, rgba(56,189,248,.12), transparent 62%),
+    radial-gradient(820px 480px at -8% 16%, rgba(129,140,248,.10), transparent 60%),
+    var(--bg);
+}
+a{color:var(--accent);text-decoration:none}
+code{font-family:Consolas,"Cascadia Code","Microsoft YaHei UI",monospace;font-size:12.5px;color:var(--code);
+  background:#0a1526;border:1px solid var(--line);border-radius:6px;padding:1px 6px;word-break:break-word}
+h1,h2,h3{line-height:1.35;margin:0}
+p{margin:8px 0}
+
+/* hero */
+.hero{border-bottom:1px solid var(--line);background:linear-gradient(135deg,#08101d 0%,#0d2138 55%,#0f2d4c 100%);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(600px 220px at 78% 20%, rgba(56,189,248,.18), transparent 70%);pointer-events:none}
+.hero-in{max-width:1500px;margin:0 auto;padding:42px 34px 34px;position:relative;z-index:1}
+.eyebrow{font-size:12px;letter-spacing:2.4px;color:var(--accent);font-weight:700;text-transform:uppercase}
+.hero h1{font-size:34px;margin:10px 0 6px;letter-spacing:.5px;font-weight:800}
+.hero h1 .ver{font-size:17px;font-weight:600;color:#bfe3ff;background:#12395c;border:1px solid #2b5b86;border-radius:999px;padding:3px 12px;vertical-align:middle;margin-left:10px}
+.tagline{color:#b9cdea;font-size:15px;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.chips span{font-size:12.5px;color:#c7e3fb;background:rgba(18,48,77,.78);border:1px solid #274d72;border-radius:999px;padding:4px 12px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.hero-actions button{font-family:inherit;font-size:13px;color:#d7ecff;background:#12365a;border:1px solid #2e5d8a;border-radius:9px;padding:8px 16px;cursor:pointer;transition:.16s}
+.hero-actions button:hover{background:#194a78;border-color:#3f7fb8}
+.tbtn{font-family:inherit;font-size:12.5px;color:#cfe7ff;background:#102b48;border:1px solid #28527c;border-radius:8px;padding:5px 12px;cursor:pointer;transition:.14s}
+.tbtn:hover{background:#17456f;border-color:#3f7fb8}
+
+/* layout */
+.layout{max-width:1500px;margin:0 auto;display:grid;grid-template-columns:236px minmax(0,1fr)}
+nav{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:26px 14px;background:rgba(9,17,31,.72);border-right:1px solid var(--line)}
+nav .nav-title{font-size:11px;letter-spacing:2px;color:#6f86a8;padding:0 10px 10px;text-transform:uppercase}
+nav a{display:block;color:#9db1cf;font-size:13.5px;padding:8px 11px;border-radius:9px;margin-bottom:2px;transition:.14s}
+nav a:hover{background:#122743;color:#eaf4ff}
+nav a.active{background:#123457;color:#e8f5ff;box-shadow:inset 3px 0 0 var(--accent)}
+nav .nav-foot{margin-top:18px;padding:12px 10px 0;border-top:1px solid var(--line);font-size:12px;color:#6f86a8;line-height:1.7}
+main{padding:30px 34px 90px;min-width:0}
+section{margin-bottom:42px}
+h2{font-size:21px;font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+h2 .no{font-size:12px;font-weight:700;color:var(--accent);background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.35);border-radius:8px;padding:2px 8px;letter-spacing:1px}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+h3{font-size:15.5px;color:#c3dbf6;margin:20px 0 10px}
+.lead{color:#b6c9e4;font-size:14px;margin:0 0 14px}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 4px}
+.kpi{background:linear-gradient(160deg,var(--panel),#0c1729);border:1px solid var(--line);border-radius:13px;padding:14px 15px}
+.kpi b{display:block;font-size:19px;color:#dff1ff;letter-spacing:.3px}
+.kpi span{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.panel{background:linear-gradient(180deg,#111e34,#0e1a2d);border:1px solid var(--line);border-radius:15px;padding:18px 20px;margin:12px 0}
+.note{border-left:3px solid var(--ok);background:rgba(19,52,40,.55);color:#c9efd9;border-radius:9px;padding:10px 14px;font-size:13.5px;margin:12px 0}
+.warn{border-left:3px solid var(--warn);background:rgba(64,48,14,.45);color:#f8e3b4;border-radius:9px;padding:10px 14px;font-size:13.5px;margin:12px 0}
+
+/* mind map · 自上而下层级图 */
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:2px 0 12px}
+.toolbar .sep{width:1px;height:18px;background:var(--line2);margin:0 4px}
+.toolbar .hint{font-size:12.5px;color:var(--muted);margin-left:4px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.legend .badge{margin:0}
+.badge{flex:none;display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.5px;border-radius:999px;padding:2px 8px;margin-top:3px;border:1px solid transparent;line-height:1.5}
+.b-ui{color:#7dd3fc;background:rgba(56,189,248,.12);border-color:rgba(56,189,248,.32)}
+.b-fn{color:#a5b4fc;background:rgba(129,140,248,.14);border-color:rgba(129,140,248,.34)}
+.b-auto{color:#6ee7b7;background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.32)}
+.b-eng{color:#fcd34d;background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.32)}
+.b-sec{color:#fda4af;background:rgba(251,113,133,.12);border-color:rgba(251,113,133,.32)}
+.b-data{color:#67e8f9;background:rgba(34,211,238,.1);border-color:rgba(34,211,238,.3)}
+.b-build{color:#f0abfc;background:rgba(232,121,249,.11);border-color:rgba(232,121,249,.3)}
+.mm-block{margin:16px 0 0;scroll-margin-top:14px}
+.mm-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+.mm-title{font-size:14.5px;font-weight:700;color:#d7e9ff;letter-spacing:.2px}
+.mm-sub{font-size:12px;color:#7f95b6}
+.mm-zoomtag{margin-left:auto;font-size:11px;color:#8fb7dd;background:#0f2238;border:1px solid #22405f;border-radius:999px;padding:1px 9px;font-variant-numeric:tabular-nums}
+.mm-viewport{position:relative;background:#0c1728;border:1px solid var(--line);border-radius:14px;overflow:auto;padding:6px}
+.mm-canvas{position:relative;transform-origin:top left}
+.mm-lines{position:absolute;left:0;top:0;z-index:0;pointer-events:none;overflow:visible}
+.mm-edge{fill:none;stroke:#3a608c;stroke-width:1.6;stroke-linecap:round}
+.mm-edge.edge-ui{stroke:#2c6a8e}
+.mm-edge.edge-fn{stroke:#4c559c}
+.mm-edge.edge-auto{stroke:#2c7d6a}
+.mm-edge.edge-eng{stroke:#8a6d2f}
+.mm-edge.edge-sec{stroke:#8b4a58}
+.mm-edge.edge-data{stroke:#2a7583}
+.mm-edge.edge-build{stroke:#7a4a85}
+.mnode{position:absolute;z-index:2;box-sizing:border-box;background:linear-gradient(180deg,#152540,#101b30);border:1px solid #26405f;border-top:2px solid var(--nc,#3b82f6);border-radius:11px;padding:9px 11px 10px;text-align:center;color:#e6f0fc;box-shadow:0 4px 14px rgba(2,8,23,.22);overflow-wrap:anywhere}
+.mnode:hover{border-color:#3a6592}
+.mnode.mroot{background:linear-gradient(135deg,#17426c,#0f2b4a);border-color:#3a76ad;border-top:2px solid var(--nc,#38bdf8);padding:12px 16px;box-shadow:0 10px 24px rgba(2,8,23,.32)}
+.mbadge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.5px;border-radius:999px;padding:1px 8px;margin-bottom:5px;border:1px solid transparent;line-height:1.55}
+.mtitle{font-size:13px;font-weight:600;line-height:1.45;color:#e8f1fd}
+.mnode.mroot .mtitle{font-size:17px;font-weight:800;letter-spacing:.3px;color:#f2f9ff}
+.mnode.depth-2 .mtitle{font-size:12.2px;line-height:1.4}
+.mdesc{font-size:11px;line-height:1.45;color:#8ea5c4;margin-top:4px}
+.mnode.mroot .mdesc{font-size:12px;color:#b7cee9;margin-top:3px}
+.mtoggle{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);font-family:inherit;font-size:10px;line-height:1.3;color:#8fd3ff;background:#0d223a;border:1px solid #2d5a85;border-radius:999px;padding:1px 8px;cursor:pointer;white-space:nowrap;z-index:3}
+.mtoggle:hover{background:#174069;border-color:#4a8ac4;color:#d9f1ff}
+.mnode.mjump{cursor:pointer}
+.mnode.mjump:hover{border-color:#4a8ac4;box-shadow:0 4px 16px rgba(56,189,248,.18)}
+.mnode.tag-ui{--nc:#38bdf8}
+.mnode.tag-fn{--nc:#818cf8}
+.mnode.tag-auto{--nc:#34d399}
+.mnode.tag-eng{--nc:#fbbf24}
+.mnode.tag-sec{--nc:#fb7185}
+.mnode.tag-data{--nc:#22d3ee}
+.mnode.tag-build{--nc:#e879f9}
+
+/* tables */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:13.3px;min-width:640px}
+th,td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+th{background:#162a45;color:#cbe0fa;font-weight:600;white-space:nowrap;font-size:12.8px}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(56,189,248,.04)}
+td b{color:#e9f3ff}
+td code{white-space:normal}
+
+/* flow */
+.flow{display:flex;flex-direction:column;gap:0;margin:8px 0 4px}
+.flow > .flow-step{flex:0 0 auto}
+.flow-row{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+.flow-step{flex:1 1 190px;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:10px 13px;min-width:170px}
+.flow-step .idx{font-size:11px;font-weight:700;color:var(--accent);letter-spacing:1px}
+.flow-step b{display:block;font-size:13.5px;color:#e8f2ff;margin:1px 0 2px}
+.flow-step span{font-size:12.4px;color:var(--muted);display:block;line-height:1.55}
+.flow-arrow{text-align:center;color:#3e628a;font-size:14px;line-height:18px;margin:2px 0}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+footer{border-top:1px solid var(--line);color:#7a91b2;font-size:12.5px;padding:20px 34px 28px;text-align:center}
+footer b{color:#a9c4e6}
+@page{size:A4 landscape;margin:9mm}
+
+@media (max-width:1180px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two-col{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  nav{display:none}
+  main{padding:22px 16px 60px}
+  .hero-in{padding:30px 18px 24px}
+  .hero h1{font-size:26px}
+  .mm-viewport{padding:4px}
+}
+@media print{
+  body{background:#fff !important;color:#111 !important}
+  .hero{background:#fff !important;color:#111 !important;border-bottom:1px solid #ccc}
+  .hero::after{display:none}
+  .eyebrow{color:#0b5d8a !important}
+  .hero h1{color:#0b2438 !important}
+  .hero h1 .ver{color:#0b3a5a !important;background:#e8f3fb !important;border-color:#9fb8cc !important}
+  .hero .tagline{color:#222 !important}
+  .hero .chips span{color:#0b4770 !important;background:#f2f8fc !important;border-color:#9fb8cc !important}
+  .layout{display:block}
+  nav,.hero-actions,.toolbar{display:none}
+  main{padding:0}
+  .panel,.table-wrap,.mm-viewport,.kpi,.flow-step,table{background:#fff !important;color:#111 !important;border-color:#bbb !important;box-shadow:none !important}
+  .kpi b{color:#0b3a5a !important}
+  .kpi span{color:#333 !important}
+  .lead{color:#222 !important}
+  .note{background:#f2f9f4 !important;color:#1c4532 !important;border-left-color:#2f855a !important}
+  .panel *{color:#222 !important}
+  th{background:#f1f5f9 !important;color:#111 !important}
+  td,th{border-color:#ccc !important}
+  td b{color:#111 !important}
+  code{background:#f1f5f9 !important;color:#0b4770 !important;border-color:#ccc !important}
+  .flow-step b{color:#111 !important}
+  .flow-step span{color:#333 !important}
+  .flow-step .idx{color:#0b5d8a !important}
+  .flow-arrow{color:#555 !important}
+  .badge{color:#123049 !important;background:#eef2f7 !important;border-color:#a9b6c6 !important}
+  .mm-title{color:#111 !important}
+  .mm-sub{color:#444 !important}
+  .mm-zoomtag{display:none}
+  .mm-viewport{overflow:visible !important}
+  .mm-block{break-inside:avoid;page-break-inside:avoid}
+  .mm-canvas{zoom:0.6 !important}
+  .mtitle{color:#111 !important}
+  .mnode.mroot .mtitle{color:#0b2c47 !important}
+  .mdesc,.mnode.mroot .mdesc{color:#333 !important}
+  .mnode{background:#fff !important;color:#111 !important;border:1px solid #8895a6 !important;border-top:2px solid #3b6f9c !important;box-shadow:none !important}
+  .mnode.mroot{background:#eef6ff !important;border-color:#3a76ad !important}
+  .mbadge{background:#eef2f7 !important;color:#123049 !important;border-color:#a9b6c6 !important}
+  .mtoggle{background:#fff !important;color:#0b5d8a !important;border-color:#8895a6 !important}
+  .mm-edge,.mm-edge.edge-ui,.mm-edge.edge-fn,.mm-edge.edge-auto,.mm-edge.edge-eng{stroke:#7b8fa5 !important}
+  footer{color:#555 !important}
+  section{break-inside:auto}
+  li{break-inside:avoid}
+}
+</style></head><body>
+<header class="hero"><div class="hero-in">
+<div class="eyebrow">Software Architecture Manual · 软件架构说明书</div>
+<h1>多功能集成器<span class="ver">v18.38</span></h1>
+<p class="tagline">工程部一体化桌面工具箱 —— 本地优先 · 单壳多引擎 · 自动化远程可扩展</p>
+<div class="chips"><span>Python 3 + Tkinter</span><span>Rust sidecar</span><span>本地优先 · 离线可用</span><span>12 个顶层页面</span></div>
+<div class="hero-actions"><button id="btn-expand" type="button">展开全部</button><button id="btn-collapse" type="button">折叠到主干</button><button id="btn-print" type="button">打印 / 存 PDF</button></div>
+</div></header>
+<div class="layout"><nav><div class="nav-title">目录</div>
+<a href="#overview">架构速览</a>
+<a href="#tree">架构思维导图</a>
+<a href="#automation">自动化与消息链路</a>
+<a href="#preview">预览引擎体系</a>
+<div class="nav-foot">版本基准：v18.38<br>更新：2026-12-31<br>离线单文件 · 可打印</div>
+</nav><main>
+<section id="overview"><h2><span class="no">01</span>架构速览</h2>
+<p class="lead">多功能集成器是面向工程部的本地一体化工具箱：一个 <b>Tkinter 桌面壳</b>承载 12 个功能页面，按需拉起自动化网关、手机遥控、内网通讯等后台服务；重计算与解析下沉到 <b>Rust sidecar</b>、预览引擎和内置解析器。所有核心功能离线可用，云端/消息平台只是可选的指令入口。</p>
+<div class="grid">
+<div class="kpi"><b>单壳 + 多引擎</b><span>Tkinter 主壳统一界面；Rust 核心与预览引擎各司其职，失败自动回退</span></div>
+<div class="kpi"><b>12 个顶层页面</b><span>资料查询 / 工程计算 / 调试工具三大分组，页面按需加载</span></div>
+<div class="kpi"><b>本地优先</b><span>预览、搜索、烧录、分析等核心能力不依赖网络；平台只是远程入口</span></div>
+<div class="kpi"><b>界面与引擎解耦</b><span>界面只做交互，计算/解析/网络/硬件操作下沉到核心引擎与独立服务</span></div>
+</div>
+<h3>技术栈</h3><div class="panel" style="font-size:13.4px;color:#bcd1ec">
+<b>运行时 / 语言：</b>Python 3 + Tkinter（主程序界面与编排）、Rust（核心引擎 sidecar、注册机）、JavaScript（高保真预览桥接）<br><b>界面：</b>Tkinter / ttk + 自绘主题与圆角控件；手机遥控网页端为原生 HTML/CSS/JS<br><b>通信：</b>本地 HTTP 网关、SSE（手机遥控）、UDP 广播 + TCP（内网通讯）、WebSocket / Stream 长连接（消息平台侧车）
+</div></section>
+<section id="tree"><h2><span class="no">02</span>架构思维导图（自上而下）</h2>
+<p class="lead">根节点在上，子节点逐层向下展开，连线表示隶属关系：先看 <b>总体架构总览</b>（根 → 4 大层级），再逐层看下方 4 张<b>分层细分导图</b>。点击节点下方 <b>▾ / ▸</b> 可折叠或展开子节点；总览图中点击任一“层级”节点可跳到对应细分导图。</p>
+<div class="toolbar"><button type="button" class="tbtn" id="mm-expand">全部展开</button><button type="button" class="tbtn" id="mm-collapse">只显示主干</button><span class="sep"></span><button type="button" class="tbtn" id="mm-zoom-out">− 缩小</button><button type="button" class="tbtn" id="mm-fit">适应宽度</button><button type="button" class="tbtn" id="mm-zoom-in">+ 放大</button><button type="button" class="tbtn" id="mm-actual">100%</button><span class="hint">默认按窗口宽度自适应，可用 +/− 或 100% 查看原始尺寸（超宽时横向滚动）</span></div>
+<div class="legend">
+<span class="badge b-ui">界面</span>
+<span class="badge b-fn">功能</span>
+<span class="badge b-auto">自动</span>
+<span class="badge b-eng">引擎</span>
+</div>
+<div class="mm-block" id="mm-block-overview">
+<div class="mm-head"><span class="mm-title">总体架构总览</span><span class="mm-sub">根节点 → 4 大层级节点（点击层级节点跳到下方对应细分导图）</span><span class="mm-zoomtag">适应 100%</span></div>
+<div class="mm-viewport" data-mm="overview"><div class="mm-canvas"></div></div>
+</div>
+<div class="mm-block" id="mm-block-ui">
+<div class="mm-head"><span class="mm-title">① 界面层 · Tkinter 桌面壳</span><span class="mm-sub">自上而下细分 · 点击节点下方 ▾ 可折叠 / 展开子节点</span><span class="mm-zoomtag">适应 100%</span></div>
+<div class="mm-viewport" data-mm="ui"><div class="mm-canvas"></div></div>
+</div>
+<div class="mm-block" id="mm-block-fn">
+<div class="mm-head"><span class="mm-title">② 功能模块层 · 12 个顶层页面</span><span class="mm-sub">自上而下细分 · 点击节点下方 ▾ 可折叠 / 展开子节点</span><span class="mm-zoomtag">适应 100%</span></div>
+<div class="mm-viewport" data-mm="fn"><div class="mm-canvas"></div></div>
+</div>
+<div class="mm-block" id="mm-block-auto">
+<div class="mm-head"><span class="mm-title">③ 自动化与远程控制层</span><span class="mm-sub">自上而下细分 · 点击节点下方 ▾ 可折叠 / 展开子节点</span><span class="mm-zoomtag">适应 100%</span></div>
+<div class="mm-viewport" data-mm="auto"><div class="mm-canvas"></div></div>
+</div>
+<div class="mm-block" id="mm-block-eng">
+<div class="mm-head"><span class="mm-title">④ 核心引擎与能力层</span><span class="mm-sub">自上而下细分 · 点击节点下方 ▾ 可折叠 / 展开子节点</span><span class="mm-zoomtag">适应 100%</span></div>
+<div class="mm-viewport" data-mm="eng"><div class="mm-canvas"></div></div>
+</div>
+<div class="note">架构原则：界面只做展示与交互；耗时/网络/硬件操作下沉到后台线程或独立服务；核心引擎具备回退路径（Rust → Python、高保真 → 基础摘要）。</div>
+</section>
+<section id="automation"><h2><span class="no">03</span>自动化与消息链路</h2>
+<p class="lead">自动化让手机/消息平台或本地 CLI 用自然语言指挥电脑上的软件与硬件；软件启动即运行网关，不打开「自动通讯」页面也能收发指令。</p>
+<div class="flow">
+<div class="flow-step"><span class="idx">链路 01</span><b>消息入口</b><span>手机 / 飞书 / 钉钉 / QQ / 企业微信 / Telegram / Webhook / 本地 CLI</span></div>
+<div class="flow-arrow">▼</div>
+<div class="flow-step"><span class="idx">链路 02</span><b>平台侧车与连接器</b><span>各平台长连接接入 · 消息去重；附件统一落地本地收件箱，固件进入固件库</span></div>
+<div class="flow-arrow">▼</div>
+<div class="flow-step"><span class="idx">链路 03</span><b>本地 HTTP 网关</b><span>接收平台回调与配对请求，统一鉴权后分发给指令路由</span></div>
+<div class="flow-arrow">▼</div>
+<div class="flow-step"><span class="idx">链路 04</span><b>指令路由</b><span>固定命令与自然语言 → 页面切换、模块动作、工程计算、设备操作</span></div>
+<div class="flow-arrow">▼</div>
+<div class="flow-step"><span class="idx">链路 05</span><b>执行</b><span>模块动作调度（计算/查询/预览/异常/内网通讯等）· 界面动作库（切页/点按钮/填输入框）· 无头硬件桥（探针检测、目标识别、烧录/校验/擦除）</span></div>
+<div class="flow-arrow">▼</div>
+<div class="flow-step"><span class="idx">链路 06</span><b>回复</b><span>结果按原平台回传原会话；串口、录制等有状态动作由常驻自动化服务承载</span></div>
+</div>
+<div class="two-col">
+<div class="panel"><h3 style="margin-top:0">手机遥控</h3><p style="font-size:13.2px;color:#b4c9e5">局域网 HTTP + 状态推送服务；手机浏览器免安装访问，提供状态、音量、亮度、静音等控制。页面入口为「基础功能 → 手机遥控」，后台服务随主程序启动预拉起。</p></div>
+<div class="panel"><h3 style="margin-top:0">内网通讯</h3><p style="font-size:13.2px;color:#b4c9e5">局域网设备自动发现 + 按需长连接，发送文字、单文件与整个文件夹；同源协议供手机与 macOS 客户端兼容接入。</p></div>
+</div>
+<h3>公网接入方式</h3><p class="lead" style="margin-bottom:6px">支持 Cloudflare Tunnel、ngrok、IPv6 直连与自定义地址，可在配对页「选项」中切换；网关与手机配对统一鉴权。</p>
+</section>
+<section id="preview"><h2><span class="no">04</span>预览引擎体系</h2>
+<p class="lead">文件预览按「高保真实现在内、基础摘要兜底」设计；MIT 组件随包内置，AGPL 组件独立可选并支持整包排除，不影响 MIT 的 Word / PPTX 预览。</p>
+<div class="table-wrap"><table><thead><tr><th style="width:170px">格式</th><th>主引擎</th><th style="width:150px">许可证 / 形态</th><th style="width:27%">不可用时回退</th></tr></thead><tbody>
+<tr><td><b>PDF</b></td><td>内置 PDFium 逐页高保真渲染</td><td>内置</td><td>—</td></tr>
+<tr><td><b>Word .docx</b></td><td>everything/documents 画布引擎 → PDF → 逐页图像</td><td>MIT</td><td>python-docx 基础摘要</td></tr>
+<tr><td><b>PPTX</b></td><td>OfficeKit pptx-preview 高保真预览</td><td>MIT</td><td>文本摘要</td></tr>
+<tr><td><b>Excel .xlsx/.xlsm</b></td><td>everything/spreadsheet 打印布局（多页/表格/图表）</td><td>AGPL-3.0 · 可选</td><td>openpyxl 值表格长图</td></tr>
+<tr><td><b>CSV / TSV</b></td><td>同 Excel 的 spreadsheet 打印布局</td><td>AGPL-3.0 · 可选</td><td>内置表格渲染</td></tr>
+<tr><td><b>DXF</b></td><td>内置 ezdxf 渲染 + 轻量解析器；复杂 DXF 走 everything/cad</td><td>内置 + 可选 AGPL</td><td>轻量解析器</td></tr>
+<tr><td><b>DWG</b></td><td>everything/cad 纯算法解析 → DXF → ezdxf 渲染</td><td>AGPL-3.0 · 可选</td><td>「高级 → DWG 转换器…」手动选择 ODA / LibreDWG</td></tr>
+<tr><td><b>Gerber / EDA</b></td><td>内置 Gerber / EDA 解析、渲染与 DFM 检查</td><td>内置</td><td>基础渲染回退</td></tr>
+<tr><td><b>图片 / 文本 / 压缩包 / 邮件 / 电子书</b></td><td>内置渲染与解析</td><td>内置</td><td>—</td></tr>
+</tbody></table></div>
+<div class="note">界面调度：Word / Excel / PPTX 高保真模块可用时直接走图像预览（支持上一页/下一页翻页）；模块不可用或旧格式（.doc/.xls/.ppt）回退文字/表格摘要预览。DWG 不再自动弹窗下载外部转换器，仅在「高级 → DWG 转换器…」按需手动选择。</div>
+</section>
+</main></div>
+<footer>多功能集成器 · 软件架构说明书 · 版本基准 <b>v18.38</b> · 生成日期 2026-12-31 · 单文件自包含，可离线打开与打印为 PDF</footer>
+<script>const MM_DATA = {"overview": {"title": "多功能集成器 v18.38", "desc": "工程部一体化桌面工具箱 · 本地优先 · 单壳多引擎", "tag": "", "children": [{"title": "① 界面层", "desc": "主窗口 / 导航 / 状态栏 / 托盘", "tag": "ui", "children": [], "jump": "ui"}, {"title": "② 功能模块层", "desc": "12 个顶层页面 · 资料查询 / 工程计算 / 调试工具", "tag": "fn", "children": [], "jump": "fn"}, {"title": "③ 自动化层", "desc": "网关 / 平台连接器 / 路由 / 无头桥 / 手机遥控", "tag": "auto", "children": [], "jump": "auto"}, {"title": "④ 引擎层", "desc": "Rust 核心 / PCB·EDA / 预览 / 表格分析 / 操作记录", "tag": "eng", "children": [], "jump": "eng"}], "widths": [430, 192], "hgap": 18, "vgap": 46}, "ui": {"id": "ui", "name": "① 界面层 · Tkinter 桌面壳", "tag": "ui", "title": "① 界面层 · Tkinter 桌面壳", "desc": "桌面交互外壳 · 页面容器按需加载", "overview_title": "① 界面层", "overview_desc": "主窗口 / 导航 / 状态栏 / 托盘", "widths": [430, 205], "hgap": 20, "vgap": 46, "children": [{"title": "主窗口 / 侧边栏导航 / 主题字体", "desc": "统一窗口骨架 · 导航分组 · 主题与字体设置", "tag": "ui", "children": []}, {"title": "页面容器（12 个顶层页）", "desc": "页面首次访问时构建 · 按模块配置显示可用页面", "tag": "ui", "children": []}, {"title": "状态栏与徽标", "desc": "运行状态与在线状态提示", "tag": "ui", "children": []}, {"title": "托盘与后台常驻", "desc": "关闭窗口进托盘 · 后台服务继续运行", "tag": "ui", "children": []}, {"title": "中英文界面", "desc": "支持中英文界面切换", "tag": "ui", "children": []}]}, "fn": {"id": "fn", "name": "② 功能模块层 · 12 个顶层页面", "tag": "fn", "title": "② 功能模块层 · 12 个顶层页面", "desc": "侧栏分组：资料查询 / 工程计算 / 调试工具", "overview_title": "② 功能模块层", "overview_desc": "12 个顶层页面 · 资料查询 / 工程计算 / 调试工具", "widths": [470, 150, 122], "hgap": 12, "vgap": 46, "children": [{"title": "资料查询", "desc": "", "tag": "fn", "children": [{"title": "基础功能", "desc": "封装 · 分压 · 计算 · 色环 · 手机遥控", "tag": "fn", "children": []}, {"title": "文件搜索", "desc": "文件名 / 内容搜索 · 加速索引", "tag": "fn", "children": []}, {"title": "文件预览", "desc": "PDF / Office / CAD / EDA / OCR", "tag": "fn", "children": []}, {"title": "生产异常", "desc": "查询 · 登记 · BOM · 数据分析", "tag": "fn", "children": []}]}, {"title": "工程计算", "desc": "", "tag": "fn", "children": [{"title": "阻抗匹配", "desc": "传输线阻抗 · 叠层 · 反向求解", "tag": "fn", "children": []}]}, {"title": "调试工具", "desc": "", "tag": "fn", "children": [{"title": "共享修复", "desc": "Windows 共享诊断 / 修复", "tag": "fn", "children": []}, {"title": "通信总线", "desc": "UART / I2C / SPI / CAN", "tag": "fn", "children": []}, {"title": "程序烧录", "desc": "多探针 · 多后端 · 多固件格式", "tag": "fn", "children": []}, {"title": "远程协助", "desc": "远程桌面 / 远程控制", "tag": "fn", "children": []}, {"title": "屏幕录制", "desc": "全屏 / 区域录制 · 截图", "tag": "fn", "children": []}, {"title": "内网通讯", "desc": "局域网设备发现 · 文字与文件传输", "tag": "fn", "children": []}, {"title": "自动通讯", "desc": "自动化助手 · 操作记录", "tag": "fn", "children": []}]}]}, "auto": {"id": "auto", "name": "③ 自动化与远程控制层", "tag": "auto", "title": "③ 自动化与远程控制层", "desc": "指令入口 → 路由 → 执行 → 回复", "overview_title": "③ 自动化层", "overview_desc": "网关 / 平台连接器 / 路由 / 无头桥 / 手机遥控", "widths": [460, 176, 162], "hgap": 13, "vgap": 46, "children": [{"title": "消息平台入口", "desc": "", "tag": "auto", "children": [{"title": "本地 HTTP 网关", "desc": "配对 · 回调 · 鉴权分发", "tag": "auto", "children": []}, {"title": "平台侧车 / 连接器", "desc": "飞书 · 钉钉 · QQ · 企微 · TG", "tag": "auto", "children": []}, {"title": "公网接入", "desc": "隧道转发 · IPv6 直连", "tag": "auto", "children": []}]}, {"title": "指令处理", "desc": "", "tag": "auto", "children": [{"title": "指令路由 / 自然语言", "desc": "固定命令 + 自然语言理解", "tag": "auto", "children": []}, {"title": "模块动作调度", "desc": "计算 · 查询 · 设备动作编排", "tag": "auto", "children": []}, {"title": "界面动作库", "desc": "切页 · 点按钮 · 填输入框", "tag": "auto", "children": []}, {"title": "硬件无头桥", "desc": "检测 · 烧录 · 校验 · 复位", "tag": "auto", "children": []}]}, {"title": "手机遥控", "desc": "局域网 HTTP + SSE · 音量 / 亮度", "tag": "auto", "children": []}, {"title": "守护与健康检查", "desc": "后台服务掉线自动拉起", "tag": "auto", "children": []}]}, "eng": {"id": "eng", "name": "④ 核心引擎与能力层", "tag": "eng", "title": "④ 核心引擎与能力层", "desc": "本地优先 · 失败自动回退", "overview_title": "④ 引擎层", "overview_desc": "Rust 核心 / PCB·EDA / 预览 / 表格分析 / 操作记录", "widths": [460, 186, 164], "hgap": 13, "vgap": 46, "children": [{"title": "Rust 核心引擎", "desc": "搜索 · 解析 · 计算 · 分析（失败回退 Python）", "tag": "eng", "children": [{"title": "搜索 / Gerber / 事件 / Office 提取", "desc": "文件检索 · 板级解析 · 日志查询 · 文档文本", "tag": "eng", "children": []}, {"title": "阻抗 / 叠层 / 去重 / 归档 / AI / 探针", "desc": "工程计算 · 文件处理 · 异常分析 · 设备识别", "tag": "eng", "children": []}]}, {"title": "PCB / EDA 解析与渲染", "desc": "板图解析 · 图层渲染 · DFM 检查", "tag": "eng", "children": [{"title": "Gerber", "desc": "板图解析与渲染", "tag": "eng", "children": []}, {"title": "嘉立创 EDA", "desc": "工程与封装解析", "tag": "eng", "children": []}, {"title": "Altium / Protel / PADS / ODB++", "desc": "多格式板图解析", "tag": "eng", "children": []}, {"title": "DFM 检查", "desc": "线宽 / 间距 / 钻孔 / 环宽分析", "tag": "eng", "children": []}]}, {"title": "文档与预览引擎", "desc": "PDF · 高保真 Office · 可选 CAD / 表格渲染", "tag": "eng", "children": []}, {"title": "表格分析与自然语言统计", "desc": "筛选 · 统计 · 多步追问 · 图表数据", "tag": "eng", "children": []}, {"title": "操作记录", "desc": "只读系统事件日志 · 后台提醒", "tag": "eng", "children": []}]}};</script>
+<script>
+(function(){
+  var MM_LABEL = {ui:'界面', fn:'功能', auto:'自动', eng:'引擎', sec:'安全', data:'数据', build:'构建'};
+  var PAD = 22;
+  var charts = [];
+  function esc(s){
+    return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function makeNodeEl(node, depth, path, chart){
+    var el = document.createElement('div');
+    el.className = 'mnode depth-' + depth + (node.tag ? ' tag-' + node.tag : '') + (depth === 0 ? ' mroot' : '');
+    var widths = chart.opts.widths || [430, 190, 160];
+    el.style.width = widths[Math.min(depth, widths.length - 1)] + 'px';
+    var html = '';
+    if(depth > 0 && node.tag && MM_LABEL[node.tag]){
+      html += '<span class="mbadge b-' + node.tag + '">' + MM_LABEL[node.tag] + '</span>';
+    }
+    html += '<div class="mtitle">' + esc(node.title) + '</div>';
+    if(node.desc) html += '<div class="mdesc">' + esc(node.desc) + '</div>';
+    if(node.children && node.children.length){
+      var collapsed = chart.collapsed.has(path);
+      html += '<button class="mtoggle" type="button" data-path="' + path + '" title="展开 / 折叠子节点">'
+        + (collapsed ? '▸ ' : '▾ ') + node.children.length + '</button>';
+    }
+    el.innerHTML = html;
+    if(node.jump){ el.classList.add('mjump'); el.title = '点击查看该层细分导图'; }
+    return el;
+  }
+  function buildVisible(node, depth, path, chart){
+    var it = {depth:depth, key:path, tag:node.tag || '', data:node, children:[]};
+    it.el = makeNodeEl(node, depth, path, chart);
+    chart.canvas.appendChild(it.el);
+    if(node.children && node.children.length && !chart.collapsed.has(path)){
+      node.children.forEach(function(c, i){
+        it.children.push(buildVisible(c, depth + 1, path + '.' + i, chart));
+      });
+    }
+    return it;
+  }
+  function fitScale(chart){
+    var avail = chart.vp.clientWidth - 12;
+    if(avail <= 0) avail = 1100;
+    return Math.min(1, Math.max(0.32, avail / chart.naturalW));
+  }
+  function applyZoom(chart){
+    if(chart.mode === 'fit') chart.scale = fitScale(chart);
+    chart.canvas.style.zoom = chart.scale;
+    if(chart.zoomtag){
+      chart.zoomtag.textContent = (chart.mode === 'fit' ? '适应 ' : '') + Math.round(chart.scale * 100) + '%';
+    }
+  }
+  function renderChart(chart){
+    var canvas = chart.canvas;
+    canvas.style.zoom = 1;
+    canvas.innerHTML = '';
+    var d = chart.data;
+    chart.opts = {widths:d.widths, hgap:d.hgap || 18, vgap:d.vgap || 46};
+    var root = buildVisible(d, 0, '0', chart);
+    var all = [];
+    (function collect(it){ all.push(it); it.children.forEach(collect); })(root);
+    all.forEach(function(it){ it.w = it.el.offsetWidth; it.h = it.el.offsetHeight; });
+    function calcW(it){
+      if(!it.children.length){ it.subW = it.w; return it.subW; }
+      var sum = 0;
+      it.children.forEach(function(c, i){ sum += calcW(c); if(i) sum += chart.opts.hgap; });
+      it.subW = Math.max(it.w, sum);
+      return it.subW;
+    }
+    calcW(root);
+    var rows = [];
+    all.forEach(function(it){ (rows[it.depth] = rows[it.depth] || []).push(it); });
+    var rowTop = [], y = PAD;
+    rows.forEach(function(row, d){
+      var maxH = Math.max.apply(null, row.map(function(it){ return it.h; }));
+      rowTop[d] = y;
+      y += maxH + chart.opts.vgap;
+    });
+    var totalW = root.subW + PAD * 2;
+    var totalH = y - chart.opts.vgap + PAD + 16;
+    function place(it, left){
+      it.x = left + it.subW / 2;
+      it.y = rowTop[it.depth];
+      if(it.children.length){
+        var total = 0;
+        it.children.forEach(function(c, i){ total += c.subW; if(i) total += chart.opts.hgap; });
+        var cx = left + (it.subW - total) / 2;
+        it.children.forEach(function(c){ place(c, cx); cx += c.subW + chart.opts.hgap; });
+      }
+    }
+    place(root, PAD);
+    all.forEach(function(it){
+      it.el.style.left = (it.x - it.w / 2) + 'px';
+      it.el.style.top = it.y + 'px';
+    });
+    var NS = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'mm-lines');
+    svg.setAttribute('width', totalW);
+    svg.setAttribute('height', totalH);
+    svg.setAttribute('viewBox', '0 0 ' + totalW + ' ' + totalH);
+    (function draw(it){
+      it.children.forEach(function(c){
+        var sx = it.x, sy = it.y + it.h, ex = c.x, ey = c.y;
+        var my = sy + (ey - sy) * 0.5;
+        var p = document.createElementNS(NS, 'path');
+        p.setAttribute('d', 'M ' + sx + ' ' + sy + ' C ' + sx + ' ' + my + ', ' + ex + ' ' + my + ', ' + ex + ' ' + ey);
+        p.setAttribute('class', 'mm-edge' + (c.tag ? ' edge-' + c.tag : ''));
+        svg.appendChild(p);
+        draw(c);
+      });
+    })(root);
+    canvas.appendChild(svg);
+    canvas.style.width = totalW + 'px';
+    canvas.style.height = totalH + 'px';
+    chart.naturalW = totalW;
+    chart.naturalH = totalH;
+    canvas.querySelectorAll('.mtoggle').forEach(function(btn){
+      btn.addEventListener('click', function(ev){
+        ev.stopPropagation();
+        var p = btn.getAttribute('data-path');
+        if(chart.collapsed.has(p)) chart.collapsed.delete(p); else chart.collapsed.add(p);
+        renderChart(chart);
+      });
+    });
+    all.forEach(function(it){
+      if(it.data && it.data.jump){
+        it.el.addEventListener('click', function(){
+          var t = document.getElementById('mm-block-' + it.data.jump);
+          if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+        });
+      }
+    });
+    applyZoom(chart);
+  }
+  function collapseTrunk(){
+    charts.forEach(function(chart){
+      chart.collapsed.clear();
+      (function walk(node, path, depth){
+        if(depth > 0 && node.children && node.children.length) chart.collapsed.add(path);
+        (node.children || []).forEach(function(ch, i){ walk(ch, path + '.' + i, depth + 1); });
+      })(chart.data, '0', 0);
+      renderChart(chart);
+    });
+  }
+  function init(){
+    var data = (typeof MM_DATA !== 'undefined') ? MM_DATA : {};
+    Object.keys(data).forEach(function(key){
+      var vp = document.querySelector('.mm-viewport[data-mm="' + key + '"]');
+      if(!vp) return;
+      var chart = {
+        vp: vp, canvas: vp.querySelector('.mm-canvas'), data: data[key],
+        mode: 'fit', scale: 1, collapsed: new Set(), naturalW: 1100, naturalH: 400,
+        zoomtag: (vp.parentElement || vp).querySelector('.mm-zoomtag'),
+      };
+      charts.push(chart);
+      renderChart(chart);
+    });
+    function expandAll(){
+      charts.forEach(function(c){ c.collapsed.clear(); renderChart(c); });
+    }
+    function printManual(){
+      var saved = charts.map(function(c){
+        return {collapsed: new Set(c.collapsed), mode: c.mode, scale: c.scale};
+      });
+      charts.forEach(function(c){
+        c.collapsed.clear();
+        c.mode = 'fit';
+        renderChart(c);
+      });
+      setTimeout(function(){
+        try { window.print(); } finally {
+          setTimeout(function(){
+            charts.forEach(function(c, i){
+              var s = saved[i];
+              if(!s) return;
+              c.collapsed = s.collapsed;
+              c.mode = s.mode;
+              c.scale = s.scale;
+              renderChart(c);
+            });
+          }, 150);
+        }
+      }, 120);
+    }
+    ['btn-expand', 'mm-expand'].forEach(function(id){
+      var b = document.getElementById(id);
+      if(b) b.addEventListener('click', expandAll);
+    });
+    ['btn-collapse', 'mm-collapse'].forEach(function(id){
+      var b = document.getElementById(id);
+      if(b) b.addEventListener('click', collapseTrunk);
+    });
+    var bp = document.getElementById('btn-print');
+    if(bp) bp.addEventListener('click', printManual);
+    var zfit = document.getElementById('mm-fit');
+    var zactual = document.getElementById('mm-actual');
+    var zin = document.getElementById('mm-zoom-in');
+    var zout = document.getElementById('mm-zoom-out');
+    if(zfit) zfit.addEventListener('click', function(){
+      charts.forEach(function(c){ c.mode = 'fit'; applyZoom(c); });
+    });
+    if(zactual) zactual.addEventListener('click', function(){
+      charts.forEach(function(c){ c.mode = 'manual'; c.scale = 1; applyZoom(c); });
+    });
+    if(zin) zin.addEventListener('click', function(){
+      charts.forEach(function(c){ c.mode = 'manual'; c.scale = Math.min(1.8, (c.scale || 1) + 0.1); applyZoom(c); });
+    });
+    if(zout) zout.addEventListener('click', function(){
+      charts.forEach(function(c){ c.mode = 'manual'; c.scale = Math.max(0.35, (c.scale || 1) - 0.1); applyZoom(c); });
+    });
+    var resizeTimer = null;
+    window.addEventListener('resize', function(){
+      if(resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function(){
+        charts.forEach(function(c){ if(c.mode === 'fit') applyZoom(c); });
+      }, 120);
+    });
+    // 侧栏高亮
+    var links = Array.prototype.slice.call(document.querySelectorAll('nav a[href^="#"]'));
+    var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+    if('IntersectionObserver' in window && secs.length){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting){
+            var id = '#' + en.target.id;
+            links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === id); });
+          }
+        });
+      }, {rootMargin:'-12% 0px -70% 0px', threshold:0});
+      secs.forEach(function(s){ io.observe(s); });
+    }
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script></body></html>
