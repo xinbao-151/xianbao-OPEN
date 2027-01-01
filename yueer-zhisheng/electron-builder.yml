@@ -1,0 +1,62 @@
+appId: com.yueerzhisheng.player
+productName: 悦耳之声
+copyright: Copyright © 2026 悦耳之声
+asar: true
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+
+nsis:
+  artifactName: 悦耳之声-Setup-${version}.${ext}
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 悦耳之声
+  installerLanguages:
+    - zh_CN
+  language: '2052'
+  deleteAppDataOnUninstall: false
+  runAfterFinish: true
+
+portable:
+  artifactName: 悦耳之声-${version}-portable.${ext}
+
+mac:
+  icon: build/icon.icns
+  category: public.app-category.music
+  identity: null
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+    - target: zip
+      arch:
+        - x64
+        - arm64
+  artifactName: 悦耳之声-${version}-mac-${arch}.${ext}
+
+dmg:
+  artifactName: 悦耳之声-${version}-mac-${arch}.${ext}
+  title: 悦耳之声 ${version}

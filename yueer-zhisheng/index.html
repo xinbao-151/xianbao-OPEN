@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; media-src 'self' blob: file: https: http:; connect-src * ws: wss:; font-src 'self' data:;"
+    />
+    <title>悦耳之声</title>
+  </head>
+  <body>
+    <div id="app" data-testid="app-mount"></div>
+
+    <!--
+      Listen 1 engine (MIT, see engine/NOTICE.md). Loaded as classic scripts in
+      dependency order: vendors -> helpers -> providers -> facade -> bridge.
+    -->
+    <script src="./engine/vendor/axios.min.js"></script>
+    <script src="./engine/vendor/forge_listen1_fork.min.js"></script>
+    <script src="./engine/vendor/async.min.js"></script>
+    <script src="./engine/vendor/lru-cache.min.js"></script>
+    <script src="./engine/lowebutil.js"></script>
+    <script src="./engine/globals.js"></script>
+    <script src="./engine/myplaylist.js"></script>
+    <script src="./engine/provider/xiami.js"></script>
+    <script src="./engine/provider/netease.js"></script>
+    <script src="./engine/provider/qq.js"></script>
+    <script src="./engine/provider/kugou.js"></script>
+    <script src="./engine/provider/kuwo.js"></script>
+    <script src="./engine/provider/bilibili.js"></script>
+    <script src="./engine/provider/migu.js"></script>
+    <script src="./engine/provider/taihe.js"></script>
+    <script src="./engine/provider/audius.js"></script>
+    <script src="./engine/provider/archiveorg.js"></script>
+    <script src="./engine/provider/localmusic.js"></script>
+    <script src="./engine/loweb.js"></script>
+    <script src="./engine/expose.js"></script>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

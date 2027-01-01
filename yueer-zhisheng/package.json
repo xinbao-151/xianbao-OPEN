@@ -1,0 +1,38 @@
+{
+  "name": "yueer-zhisheng",
+  "productName": "悦耳之声",
+  "version": "1.4.0",
+  "private": true,
+  "description": "悦耳之声 - 简洁的聚合音乐播放器",
+  "author": "悦耳之声",
+  "license": "MIT",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "typecheck": "vue-tsc --noEmit",
+    "build:web": "vite build",
+    "build": "vue-tsc --noEmit && vite build",
+    "start": "electron .",
+    "smoke:engine": "electron . --smoke=engine",
+    "smoke:e2e": "electron . --smoke=e2e --shot-dir=release/screenshots",
+    "smoke:mobile": "electron . --smoke=mobile --shot-dir=release/screenshots/mobile",
+    "pack": "vite build && electron-builder --win --dir",
+    "android:sync": "vite build && npx cap sync android",
+    "android:apk": "npm run android:sync && cd android && gradlew.bat assembleDebug",
+    "dist:mac": "vite build && electron-builder --mac --publish never",
+    "dist": "vite build && electron-builder --win",
+    "dist:portable": "vite build && electron-builder --win portable"
+  },
+  "devDependencies": {
+    "@capacitor/android": "8.5.3",
+    "@capacitor/cli": "8.5.3",
+    "@capacitor/core": "8.5.3",
+    "@vitejs/plugin-vue": "6.0.10",
+    "electron": "44.9.0",
+    "electron-builder": "26.15.3",
+    "typescript": "~5.9.2",
+    "vite": "8.3.4",
+    "vue": "3.5.44",
+    "vue-tsc": "3.3.13"
+  }
+}

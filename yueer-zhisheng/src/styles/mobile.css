@@ -1,0 +1,311 @@
+/* Mobile layout: bottom navigation, compact player, single-column content. */
+
+html[data-platform='mobile'] {
+  --titlebar-h: 46px;
+  --player-h: 78px;
+  --mobile-nav-h: 58px;
+  --sidebar-w: 0px;
+}
+
+html[data-platform='mobile'] body {
+  overscroll-behavior: none;
+}
+
+html[data-platform='mobile'] .app {
+  height: 100dvh;
+}
+
+html[data-platform='mobile'] .titlebar {
+  padding: 0 10px 0 14px;
+  gap: 6px;
+}
+
+html[data-platform='mobile'] .titlebar .window-controls,
+html[data-platform='mobile'] .titlebar .spacer,
+html[data-platform='mobile'] .titlebar .actions {
+  display: none;
+}
+
+html[data-platform='mobile'] .titlebar .nav {
+  margin-left: 2px;
+}
+
+html[data-platform='mobile'] .workspace {
+  flex-direction: column;
+}
+
+html[data-platform='mobile'] .sidebar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: calc(var(--mobile-nav-h) + env(safe-area-inset-bottom, 0px));
+  padding: 0 0 env(safe-area-inset-bottom, 0px);
+  z-index: 60;
+  border-right: none;
+  border-top: 1px solid var(--line);
+  background: var(--glass);
+  backdrop-filter: blur(18px);
+}
+
+html[data-platform='mobile'] .sidebar .section-head,
+html[data-platform='mobile'] .sidebar .create-form,
+html[data-platform='mobile'] .sidebar .playlist-scroll,
+html[data-platform='mobile'] .sidebar .sidebar-footer {
+  display: none;
+}
+
+html[data-platform='mobile'] .sidebar .nav-list {
+  flex-direction: row;
+  width: 100%;
+  height: 100%;
+}
+
+html[data-platform='mobile'] .sidebar .nav-item {
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  height: 100%;
+  padding: 0 2px;
+  border-radius: 0;
+  font-size: 10px;
+  color: var(--text-3);
+}
+
+html[data-platform='mobile'] .sidebar .nav-item.is-active {
+  color: var(--accent);
+  background: transparent;
+  box-shadow: none;
+}
+
+html[data-platform='mobile'] .library .tabs .tab:nth-child(2) {
+  display: none;
+}
+
+html[data-platform='mobile'] .content {
+  padding-bottom: 8px;
+}
+
+html[data-platform='mobile'] .player-bar {
+  height: var(--player-h);
+  margin-bottom: calc(var(--mobile-nav-h) + env(safe-area-inset-bottom, 0px));
+  padding: 6px 12px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: 1fr 22px;
+  gap: 0 8px;
+}
+
+html[data-platform='mobile'] .player-bar .now {
+  grid-column: 1;
+  grid-row: 1;
+  gap: 8px;
+}
+
+html[data-platform='mobile'] .player-bar .now .cover {
+  width: 38px !important;
+  height: 38px !important;
+}
+
+html[data-platform='mobile'] .player-bar .now .now-title {
+  font-size: 12.5px;
+}
+
+html[data-platform='mobile'] .player-bar .now .now-sub {
+  font-size: 10.5px;
+}
+
+html[data-platform='mobile'] .player-bar .now .fav-btn {
+  display: none;
+}
+
+html[data-platform='mobile'] .player-bar .center {
+  display: contents;
+}
+
+html[data-platform='mobile'] .player-bar .controls {
+  grid-column: 2;
+  grid-row: 1;
+  gap: 2px;
+}
+
+html[data-platform='mobile'] .player-bar .controls .mode {
+  display: none;
+}
+
+html[data-platform='mobile'] .player-bar .play-main {
+  width: 36px;
+  height: 36px;
+}
+
+html[data-platform='mobile'] .player-bar .timeline {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  gap: 6px;
+}
+
+html[data-platform='mobile'] .player-bar .time {
+  width: 28px;
+  font-size: 9.5px;
+}
+
+html[data-platform='mobile'] .player-bar .right {
+  display: none;
+}
+
+html[data-platform='mobile'] .queue-drawer,
+html[data-platform='mobile'] .lyrics-drawer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  z-index: 80;
+  border-left: none;
+}
+
+html[data-platform='mobile'] .home,
+html[data-platform='mobile'] .discover,
+html[data-platform='mobile'] .history,
+html[data-platform='mobile'] .favorites,
+html[data-platform='mobile'] .library,
+html[data-platform='mobile'] .settings,
+html[data-platform='mobile'] .playlist-view {
+  padding: 16px 14px 28px;
+}
+
+html[data-platform='mobile'] .hero {
+  min-height: calc(100dvh - var(--titlebar-h) - var(--player-h) - var(--mobile-nav-h) - 60px);
+  padding: 12px 0;
+}
+
+html[data-platform='mobile'] .hero h1 {
+  font-size: 27px;
+  margin-bottom: 16px;
+}
+
+html[data-platform='mobile'] .hero .search-line,
+html[data-platform='mobile'] .results .search-line {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+html[data-platform='mobile'] .hero .search-line .source-select,
+html[data-platform='mobile'] .results .search-line .source-select {
+  order: 2;
+}
+
+html[data-platform='mobile'] .hero .search-line .search-box,
+html[data-platform='mobile'] .results .search-line .search-box {
+  order: 1;
+  flex: 1 1 100%;
+}
+
+html[data-platform='mobile'] .hero-hint {
+  margin-top: 20px;
+}
+
+html[data-platform='mobile'] .results-head {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+html[data-platform='mobile'] .results-head .tabs {
+  align-self: flex-start;
+}
+
+html[data-platform='mobile'] .page-head {
+  gap: 10px;
+}
+
+html[data-platform='mobile'] .page-head h1 {
+  font-size: 21px;
+}
+
+html[data-platform='mobile'] .playlist-view .hero {
+  min-height: 0;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 16px;
+}
+
+html[data-platform='mobile'] .playlist-view .hero .hero-cover {
+  width: 96px !important;
+  height: 96px !important;
+}
+
+html[data-platform='mobile'] .playlist-view .hero h1 {
+  font-size: 20px;
+}
+
+html[data-platform='mobile'] .playlist-view .hero .actions {
+  gap: 6px;
+}
+
+html[data-platform='mobile'] .playlist-grid,
+html[data-platform='mobile'] .grid {
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 16px 10px;
+}
+
+html[data-platform='mobile'] .track-row {
+  grid-template-columns: 38px minmax(0, 1fr) 100px;
+  gap: 10px;
+  height: 54px;
+  padding: 0 4px;
+}
+
+html[data-platform='mobile'] .track-row > .source-badge {
+  display: none;
+}
+
+html[data-platform='mobile'] .track-row .actions {
+  opacity: 1;
+  gap: 0;
+}
+
+html[data-platform='mobile'] .track-row .actions .icon-btn[title='加入队列'] {
+  display: none;
+}
+
+html[data-platform='mobile'] .track-row .icon-btn.tiny {
+  width: 26px;
+  height: 26px;
+}
+
+html[data-platform='mobile'] .settings .panel {
+  padding: 14px;
+}
+
+html[data-platform='mobile'] .settings .about-grid {
+  grid-template-columns: 1fr 1fr;
+}
+
+html[data-platform='mobile'] .settings .proxy-form {
+  flex-wrap: wrap;
+}
+
+html[data-platform='mobile'] .check-row {
+  grid-template-columns: 8px 90px 1fr 60px;
+}
+
+html[data-platform='mobile'] .check-row .check-play {
+  display: none;
+}
+
+html[data-platform='mobile'] .toast-host {
+  left: 14px;
+  right: 14px;
+  bottom: calc(var(--player-h) + var(--mobile-nav-h) + 14px);
+  align-items: center;
+}
+
+html[data-platform='mobile'] .toast {
+  max-width: 100%;
+}
+
+html[data-platform='mobile'] .queue-drawer,
+html[data-platform='mobile'] .lyrics-drawer {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>悦耳之声 · 聚合音乐播放器</title>
+<meta name="description" content="悦耳之声 — 基于 Listen 1 音源引擎重写的现代化聚合音乐播放器，支持 Windows / macOS / Android。">
+<style>
+:root{--bg:#0b0d14;--bg2:#111524;--card:#141a2c;--line:#26304a;--text:#e9edf8;--muted:#8e9ab8;--accent:#8b6cff;--accent2:#4cc9f0;--green:#31d0aa}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:radial-gradient(1000px 500px at 85% -10%,rgba(139,108,255,.20),transparent 60%),radial-gradient(800px 420px at -10% 12%,rgba(76,201,240,.12),transparent 60%),var(--bg);color:var(--text);font-family:"Microsoft YaHei UI","PingFang SC","Segoe UI",system-ui,sans-serif;line-height:1.7}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:10;background:rgba(11,13,20,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:62px}
+nav img{width:32px;height:32px;border-radius:9px}
+nav .brand{font-weight:800;letter-spacing:.5px}
+nav .links{margin-left:auto;display:flex;gap:22px;font-size:14px;color:var(--muted)}
+nav .links a:hover{color:#fff}
+.hero{padding:64px 0 34px;text-align:center}
+.hero .icon{width:96px;height:96px;border-radius:24px;box-shadow:0 12px 40px rgba(139,108,255,.35)}
+.hero h1{font-size:46px;margin:18px 0 6px;letter-spacing:2px}
+.hero p.tag{color:#c6d0ea;font-size:18px;margin:0 auto 18px;max-width:720px}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
+.chip{font-size:13px;color:#cdd8f5;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:4px 13px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 22px;border-radius:12px;font-weight:700;font-size:15px;border:1px solid var(--line);background:var(--bg2)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border:0;color:#fff;box-shadow:0 8px 24px rgba(139,108,255,.35)}
+.btn:hover{transform:translateY(-1px)}
+.hero-shot{margin:36px 0 8px;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.hero-shot img{display:block;width:100%}
+section{padding:40px 0}
+h2{font-size:26px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:linear-gradient(180deg,var(--card),#101624);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h3{margin:0 0 6px;font-size:16px}
+.card p{margin:0;color:var(--muted);font-size:13.5px}
+.shot-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.shot-grid figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg2)}
+.shot-grid img{display:block;width:100%}
+.shot-grid figcaption{font-size:13px;color:var(--muted);padding:8px 12px}
+.mobile{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.mobile figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg2)}
+.mobile img{display:block;width:100%}
+.mobile figcaption{font-size:12.5px;color:var(--muted);padding:6px 10px}
+.dl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dl .card{display:flex;flex-direction:column;gap:10px}
+.dl .card b{font-size:16px}
+.dl .card small{color:var(--muted)}
+.dl .card a.btn{text-align:center}
+.note{border-left:3px solid var(--green);background:rgba(49,208,170,.08);border-radius:8px;padding:10px 14px;color:#bfe9dd;font-size:13.5px;margin-top:18px}
+footer{border-top:1px solid var(--line);padding:28px 0 46px;color:var(--muted);font-size:13.5px;text-align:center}
+footer a{color:#b9a9ff}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}.dl{grid-template-columns:1fr}.shot-grid{grid-template-columns:1fr}.mobile{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:34px}nav .links{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><img src="app-icon.png" alt="悦耳之声"><span class="brand">悦耳之声</span><span class="links"><a href="#features">功能</a><a href="#shots">截图</a><a href="#download">下载</a><a href="https://github.com/xinbao-151/xianbao-OPEN/tree/main/yueer-zhisheng">GitHub</a></span></div></nav>
+<header class="hero wrap">
+<img class="icon" src="app-icon.png" alt="悦耳之声图标">
+<h1>悦耳之声</h1>
+<p class="tag">听你想听 · 基于 <a href="https://github.com/listen1/listen1">Listen 1</a> 音源引擎重写的现代化聚合音乐播放器</p>
+<div class="chips"><span class="chip">Windows</span><span class="chip">macOS</span><span class="chip">Android</span><span class="chip">Vue 3 + TypeScript</span><span class="chip">Electron</span><span class="chip">MIT License</span></div>
+<div class="btns"><a class="btn primary" href="https://github.com/xinbao-151/xianbao-OPEN/releases/download/yueer-zhisheng-v1.4.0/yueer-zhisheng-1.4.0-portable.exe">⬇ 下载 Windows 便携版 v1.4.0</a><a class="btn" href="https://github.com/xinbao-151/xianbao-OPEN/tree/main/yueer-zhisheng">查看源码</a><a class="btn" href="https://github.com/xinbao-151/xianbao-OPEN/releases">全部版本</a></div>
+<div class="hero-shot"><img src="screenshots/01-home.png" alt="悦耳之声首页"></div>
+</header>
+<main class="wrap">
+<section id="features"><h2>功能亮点</h2><p class="sub">一次搜索九大音源，自动换源，桌面与移动端同一套体验。</p>
+<div class="grid">
+<div class="card"><h3>聚合搜索</h3><p>单曲 / 歌单两个维度，并行请求多个音源并合并结果。</p></div>
+<div class="card"><h3>9 大音源</h3><p>网易云、QQ、酷狗、酷我、咪咕、哔哩哔哩、千寻、Audius、Internet Archive。</p></div>
+<div class="card"><h3>自动换源</h3><p>缺少版权或地址失效时，按优先级自动尝试其他平台。</p></div>
+<div class="card"><h3>收藏与历史</h3><p>歌曲 / 歌单收藏、播放历史、本地歌单与本地文件导入。</p></div>
+<div class="card"><h3>歌词</h3><p>LRC 逐行高亮、双语翻译、点击行跳转，带本地缓存。</p></div>
+<div class="card"><h3>下载到本地</h3><p>播放栏或右键即可保存，按「歌手 - 歌名」命名并自动去重。</p></div>
+<div class="card"><h3>桌面体验</h3><p>无边框窗口、深浅色主题、托盘菜单、系统媒体键、MediaSession。</p></div>
+<div class="card"><h3>移动端</h3><p>手机宽度自动切换底部导航与紧凑播放栏，Capacitor Android 工程。</p></div>
+</div>
+<div class="note">技术栈：Vue 3 + TypeScript + Vite 渲染层 · Electron 44 桌面端 · Capacitor 8 Android · Rust/Node 工具链（打包脚本）· MIT 开源许可。</div>
+</section>
+<section id="shots"><h2>界面截图</h2><p class="sub">桌面端与移动端真实界面。</p>
+<div class="shot-grid">
+<figure><img loading="lazy" src="screenshots/02-search.png" alt="聚合搜索"><figcaption>聚合搜索 · 多音源结果</figcaption></figure>
+<figure><img loading="lazy" src="screenshots/03-playing.png" alt="播放中"><figcaption>播放与歌词</figcaption></figure>
+<figure><img loading="lazy" src="screenshots/04-queue.png" alt="播放队列"><figcaption>播放队列</figcaption></figure>
+<figure><img loading="lazy" src="screenshots/05-lyrics.png" alt="歌词"><figcaption>逐行歌词</figcaption></figure>
+<figure><img loading="lazy" src="screenshots/10-discover.png" alt="发现"><figcaption>发现 · 热门歌单</figcaption></figure>
+<figure><img loading="lazy" src="screenshots/12-settings.png" alt="设置"><figcaption>设置</figcaption></figure>
+</div>
+<h2 style="margin-top:34px">移动端</h2><div class="mobile">
+<figure><img loading="lazy" src="screenshots/m01-home.png" alt="移动首页"><figcaption>首页</figcaption></figure>
+<figure><img loading="lazy" src="screenshots/m02-search.png" alt="移动搜索"><figcaption>搜索</figcaption></figure>
+<figure><img loading="lazy" src="screenshots/m03-player.png" alt="移动播放"><figcaption>播放</figcaption></figure>
+<figure><img loading="lazy" src="screenshots/m05-favorites.png" alt="移动收藏"><figcaption>收藏</figcaption></figure>
+</div></section>
+<section id="download"><h2>下载与安装</h2><p class="sub">选择对应平台获取。</p>
+<div class="dl">
+<div class="card"><b>Windows 10/11 x64</b><small>v1.4.0 · 免安装便携版 · 约 107 MB</small><a class="btn primary" href="https://github.com/xinbao-151/xianbao-OPEN/releases/download/yueer-zhisheng-v1.4.0/yueer-zhisheng-1.4.0-portable.exe">下载便携版 exe</a></div>
+<div class="card"><b>源码</b><small>MIT 许可，附 Listen 1 归属声明</small><a class="btn" href="https://github.com/xinbao-151/xianbao-OPEN/tree/main/yueer-zhisheng">GitHub 仓库</a><a class="btn" href="https://github.com/xinbao-151/xianbao-OPEN/archive/refs/heads/main.zip">下载源码 ZIP</a></div>
+<div class="card"><b>macOS / Android</b><small>仓库含 Capacitor Android 工程与 macOS 打包配置，可本地构建</small><a class="btn" href="https://github.com/xinbao-151/xianbao-OPEN/blob/main/yueer-zhisheng/README.md#打包">查看打包说明</a></div>
+</div>
+<div class="note">macOS 包未签名、未公证；Android 提供 Capacitor 工程（JDK 21 + Android SDK 36）。所有音乐内容与接口版权归各平台所有，本项目仅供学习与个人使用。</div>
+</section>
+</main>
+<footer><div class="wrap">© 2026 悦耳之声 · <a href="https://github.com/xinbao-151/xianbao-OPEN/blob/main/yueer-zhisheng/LICENSE">MIT License</a> · 音源引擎来自 <a href="https://github.com/listen1/listen1">Listen 1</a>（MIT）<br>GitHub：<a href="https://github.com/xinbao-151/xianbao-OPEN/tree/main/yueer-zhisheng">xinbao-151/xianbao-OPEN</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">悦耳之声</string>
+    <string name="title_activity_main">悦耳之声</string>
+    <string name="package_name">com.yueerzhisheng.app</string>
+    <string name="custom_url_scheme">com.yueerzhisheng.app</string>
+</resources>

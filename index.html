@@ -1,23 +1,120 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>武道九思 · 中英对照版</title>
-<meta http-equiv="refresh" content="0; url=./武道九思/中英对照版/武道九思_中英对照.html">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>xinbao-OPEN · 胡新宝的开源分享</title>
+<meta name="description" content="胡新宝（xinbao-151）的开源分享：悦耳之声聚合音乐播放器、多功能集成器架构说明书、Hermes 产品说明书、论文与《武道九思》。">
 <style>
-  body{font-family:-apple-system,"PingFang SC","Songti SC",serif;background:#f5f2ea;color:#2c2620;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;text-align:center;}
-  .box{padding:40px;}
-  h1{font-size:28px;letter-spacing:8px;margin-bottom:12px;}
-  p{color:#6b5f4e;font-size:14px;}
-  a{color:#b03028;text-decoration:none;border-bottom:1px dashed #b03028;}
+:root{--bg:#0b0d14;--bg2:#111524;--card:#141a2c;--line:#26304a;--text:#e9edf8;--muted:#8e9ab8;--accent:#8b6cff;--accent2:#4cc9f0;--green:#31d0aa}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:radial-gradient(1000px 500px at 85% -10%,rgba(139,108,255,.20),transparent 60%),radial-gradient(800px 420px at -10% 12%,rgba(76,201,240,.12),transparent 60%),var(--bg);color:var(--text);font-family:"Microsoft YaHei UI","PingFang SC","Segoe UI",system-ui,sans-serif;line-height:1.7}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:10;background:rgba(11,13,20,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:60px}
+nav .brand{font-weight:800;letter-spacing:.5px}
+nav .brand span{color:var(--accent2)}
+nav .links{margin-left:auto;display:flex;gap:20px;font-size:14px;color:var(--muted)}
+nav .links a:hover{color:#fff}
+.hero{padding:58px 0 26px;text-align:center}
+.hero h1{font-size:42px;margin:0 0 8px;letter-spacing:1px}
+.hero p{color:#c6d0ea;font-size:17px;margin:0 auto 18px;max-width:760px}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.chip{font-size:13px;color:#cdd8f5;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:4px 13px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:10px 20px;border-radius:11px;font-weight:700;font-size:14.5px;border:1px solid var(--line);background:var(--bg2)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border:0;color:#fff;box-shadow:0 8px 24px rgba(139,108,255,.35)}
+section{padding:34px 0}
+h2{font-size:26px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 20px}
+.shot{border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 22px 54px rgba(0,0,0,.42);margin:8px 0 18px}
+.shot img{display:block;width:100%}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{background:linear-gradient(180deg,var(--card),#101624);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
+.card h3{margin:0 0 5px;font-size:15px}
+.card p{margin:0;color:var(--muted);font-size:13px}
+.doclist{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.doc{display:flex;flex-direction:column;gap:5px;background:linear-gradient(180deg,var(--card),#101624);border:1px solid var(--line);border-radius:14px;padding:15px 17px}
+.doc:hover{border-color:#4a5c8c}
+.doc b{font-size:15.5px}
+.doc span{color:var(--muted);font-size:13px}
+.doc small{color:var(--accent2);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+td a{color:#b9a9ff}
+.timeline{border-left:2px solid var(--line);margin:8px 0 0 6px;padding-left:18px}
+.tl{margin-bottom:16px}
+.tl b{color:#cfe0ff}
+.tl ul{margin:4px 0 0;padding-left:18px;color:var(--muted);font-size:13.5px}
+.note{border-left:3px solid var(--green);background:rgba(49,208,170,.08);border-radius:8px;padding:10px 14px;color:#bfe9dd;font-size:13.5px;margin-top:16px}
+footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--muted);font-size:13px;text-align:center}
+footer a{color:#b9a9ff}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}.doclist{grid-template-columns:1fr}nav .links{display:none}.hero h1{font-size:32px}}
 </style>
 </head>
 <body>
-<div class="box">
-  <h1>武道九思</h1>
-  <p>正在打开中英对照版…</p>
-  <p>若无跳转，<a href="./武道九思/中英对照版/武道九思_中英对照.html">点击这里</a></p>
+<nav><div class="wrap"><span class="brand">xinbao<span>-OPEN</span></span><span class="links"><a href="#yueer">悦耳之声</a><a href="#docs">文档</a><a href="#download">下载</a><a href="#changelog">更新日志</a><a href="https://github.com/xinbao-151/xianbao-OPEN">GitHub</a></span></div></nav>
+<header class="hero wrap">
+<h1>胡新宝的开源分享</h1>
+<p>开源项目 · 技术文档 · 长篇小说 —— 全部公开、可下载、持续更新。</p>
+<div class="chips"><span class="chip">悦耳之声 v1.4.0</span><span class="chip">Vue 3 + TypeScript</span><span class="chip">Electron</span><span class="chip">Android</span><span class="chip">MIT / CC BY 4.0</span></div>
+<div class="btns"><a class="btn primary" href="#yueer">看看悦耳之声</a><a class="btn" href="https://github.com/xinbao-151/xianbao-OPEN/releases/download/yueer-zhisheng-v1.4.0/yueer-zhisheng-1.4.0-portable.exe">⬇ 下载 Windows 版</a><a class="btn" href="https://github.com/xinbao-151/xianbao-OPEN">GitHub 仓库</a></div>
+</header>
+<main class="wrap">
+<section id="yueer">
+<h2>🎵 悦耳之声 · 聚合音乐播放器</h2>
+<p class="sub">基于 <a href="https://github.com/listen1/listen1" style="color:#b9a9ff">Listen 1</a> 音源引擎重写，一次搜索九大音源，自动换源；支持 Windows / macOS / Android。</p>
+<div class="shot"><img src="yueer-zhisheng/docs/screenshots/01-home.png" alt="悦耳之声首页"></div>
+<div class="grid">
+<div class="card"><h3>聚合搜索</h3><p>网易云、QQ、酷狗、酷我、咪咕、B站、千寻、Audius、Internet Archive。</p></div>
+<div class="card"><h3>自动换源</h3><p>版权缺失 / 音源失效时自动切换可用平台。</p></div>
+<div class="card"><h3>我的音乐</h3><p>收藏、历史、本地歌单、下载到本地、歌词逐行高亮。</p></div>
+<div class="card"><h3>桌面 + 移动</h3><p>Electron 桌面端体验，Capacitor Android 工程。</p></div>
 </div>
+<div class="note">项目源码：<a href="yueer-zhisheng/">yueer-zhisheng/</a> · 项目说明：<a href="yueer-zhisheng/README.md">README</a> · 独立项目页：<a href="yueer-zhisheng/docs/index.html">yueer-zhisheng/docs/</a></div>
+</section>
+<section id="docs">
+<h2>📚 文档与文章</h2>
+<p class="sub">单文件 HTML，在线浏览或点右上角 Download raw file 下载离线查看。</p>
+<div class="doclist">
+<a class="doc" href="多功能集成器-架构说明书_v18.38.html"><b>多功能集成器 · 软件架构说明书 v18.38</b><span>架构速览、可交互思维导图、自动化与消息链路、预览引擎体系</span><small>HTML · CC BY 4.0</small></a>
+<a class="doc" href="Hermes_产品说明书_V26_20260822.html"><b>Hermes 产品说明书 V26（脱敏公开版）</b><span>Hermes AI 智能助手产品说明书</span><small>HTML · CC BY 4.0</small></a>
+<a class="doc" href="多重保障体系下的智能体_论文_V2_20260801.html"><b>多重保障体系下的智能体 · 论文 V2</b><span>Hermes Agent 实战研究</span><small>HTML · CC BY 4.0</small></a>
+<a class="doc" href="GitHub%20中文操作手册.html"><b>GitHub 中文操作手册</b><span>GitHub 中文操作手册</span><small>HTML · CC BY 4.0</small></a>
+<a class="doc" href="武道九思/中英对照版/武道九思_中英对照.html"><b>《武道九思》中英对照版</b><span>长篇小说（笔名：新宝）</span><small>HTML · CC BY-NC-ND 4.0</small></a>
+</div>
+</section>
+<section id="download">
+<h2>📦 下载 / 版本发布</h2>
+<table>
+<tr><th>版本</th><th>日期</th><th>内容</th><th>下载</th></tr>
+<tr><td><b>悦耳之声 v1.4.0</b></td><td>2027-01-02</td><td>聚合音乐播放器（Windows 便携版 + 源码）</td><td><a href="https://github.com/xinbao-151/xianbao-OPEN/releases/download/yueer-zhisheng-v1.4.0/yueer-zhisheng-1.4.0-portable.exe">便携版 exe（约 107 MB）</a></td></tr>
+<tr><td>文档与文章</td><td>持续更新</td><td>架构说明书 / 产品说明书 / 论文 / 手册 / 小说</td><td><a href="#docs">见上方文档</a></td></tr>
+</table>
+<div class="note">全部发布记录与历史版本：<a href="https://github.com/xinbao-151/xianbao-OPEN/releases" style="color:#bfe9dd;text-decoration:underline">GitHub Releases</a>。macOS / Android 包可按 <a href="https://github.com/xinbao-151/xianbao-OPEN/blob/main/yueer-zhisheng/README.md#打包" style="color:#bfe9dd;text-decoration:underline">打包说明</a> 自行构建。</div>
+</section>
+<section id="changelog">
+<h2>🧾 更新日志</h2>
+<p class="sub">完整记录见 <a href="https://github.com/xinbao-151/xianbao-OPEN/blob/main/CHANGELOG.md" style="color:#b9a9ff">CHANGELOG.md</a>。</p>
+<div class="timeline">
+<div class="tl"><b>2027-01-02</b><ul><li>新增开源项目「悦耳之声」源码与 v1.4.0 Windows 便携版下载</li><li>新增《多功能集成器 · 软件架构说明书 v18.38》（脱敏版）</li><li>仓库首页改版：项目介绍、下载入口、更新日志、分层许可；新增门户主页</li></ul></div>
+<div class="tl"><b>2026-08-23</b><ul><li>Hermes 产品说明书更新至 V26（数据实测修正）</li></ul></div>
+<div class="tl"><b>2026-08-01</b><ul><li>Hermes 产品说明书更新至 V23；论文更新至 V2</li><li>确立分层许可与署名规则</li></ul></div>
+</div>
+</section>
+<section id="license">
+<h2>📄 许可声明（分层许可）</h2>
+<table>
+<tr><th>范围</th><th>许可</th><th>要求</th></tr>
+<tr><td>代码 / 脚本（根 LICENSE、<code>yueer-zhisheng/</code> 源码）</td><td>MIT</td><td>保留版权声明和许可文本</td></tr>
+<tr><td>内容文档（说明书 / 手册 / 论文 HTML）</td><td>CC BY 4.0</td><td>必须保留原作者署名（胡新宝）</td></tr>
+<tr><td>《武道九思》小说</td><td>CC BY-NC-ND 4.0</td><td>必须署名（笔名：新宝）；禁止修改、禁止商用</td></tr>
+</table>
+</section>
+</main>
+<footer><div class="wrap">© 2026 胡新宝（xinbao-151）· <a href="https://github.com/xinbao-151/xianbao-OPEN">github.com/xinbao-151/xianbao-OPEN</a><br>悦耳之声音源引擎来自 <a href="https://github.com/listen1/listen1">Listen 1</a>（MIT）</div></footer>
 </body>
 </html>
